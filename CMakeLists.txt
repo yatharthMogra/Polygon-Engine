@@ -11,7 +11,26 @@ else()
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-add_library(polygon_engine src/geometry.cpp)
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.14.0
+)
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+add_library(polygon_engine
+  src/geometry.cpp
+  src/sutherland_hodgman.cpp
+  src/weiler_atherton.cpp
+)
 target_include_directories(polygon_engine PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+enable_testing()
+add_executable(polygon_engine_tests tests/test_clipping.cpp)
+target_link_libraries(polygon_engine_tests PRIVATE polygon_engine GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(polygon_engine_tests)
