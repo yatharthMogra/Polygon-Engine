@@ -24,13 +24,17 @@ add_library(polygon_engine
   src/geometry.cpp
   src/sutherland_hodgman.cpp
   src/weiler_atherton.cpp
+  src/quadtree.cpp
 )
 target_include_directories(polygon_engine PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 enable_testing()
-add_executable(polygon_engine_tests tests/test_clipping.cpp)
+add_executable(polygon_engine_tests
+  tests/test_clipping.cpp
+  tests/test_spatial_index.cpp
+)
 target_link_libraries(polygon_engine_tests PRIVATE polygon_engine GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(polygon_engine_tests)
